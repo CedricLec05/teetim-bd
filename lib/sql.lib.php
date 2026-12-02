@@ -33,7 +33,23 @@ function requete($cnx, $req, $params = [])
     return $resultat ? $stmt : false;
 }
 
-function creer() {}
+/**
+ * Insère un ou plusieurs enregistrements.
+ * @param PDO $cnx Objet de connexion PDO.
+ * @param string $req Chaîne de requête SQL de type INSERT.
+ * @param array $params Tableau des valeurs à remplacer dans la commande INSERT.
+ * @return int|false Identifiant auto-généré de la dernière ligne insérée, false si la requête échoue.
+ */
+
+function creer($cnx, $req, $params = [])
+{
+    $res = requete($cnx, $req, $params);
+    return $res ? $cnx->lastInsertId() : false;
+}
+
+/**
+ * 
+ */
 
 function lire($cnx, $req, $params = [])
 {
