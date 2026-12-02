@@ -48,7 +48,12 @@ function creer($cnx, $req, $params = [])
 }
 
 /**
- * 
+ * Obtient un jeu d'enregistrement.
+ * @param PDO $cnx Objet de connexion PDO.
+ * @param string $req Chaîne de requête SQL de type SELECT.
+ * @param array $params Tableau des valeurs à remplacer dans la commande SELECT.
+ * @return object[] Tableau représentants chaque enregistrement du jeu 
+ *                  d'enregistrement correspondant à la requête SELECT
  */
 
 function lire($cnx, $req, $params = [])

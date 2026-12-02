@@ -1,4 +1,7 @@
 <?php
+// Activer la *session d'utilisateur*
+session_start();
+
 // Inclue la librairie SQL
 include('lib/sql.lib.php');
 // Obtenir une connexion (qui sera disponnible sur toutes les pages du site)
@@ -7,17 +10,7 @@ $cnx = connexion();
 // Vérifier	ou attribuer un panier d'achats à cet utilisateur (qui n'est pas connecté)
 // Inclure la librairie de gestion du panier
 include('lib/panier.lib.php');
-// Créer un nouveau chariot et l'attribuer au navigateur Web (cookie)
-
-$codeChariot = uniqid("", true);
-
-// Sauvegarder le code unique dans la BD
-$idPanier = validerPanier($cnx, $codeChariot);
-echo "Id du panier inséré : $idPanier";
-
-
-// Sauvegarder le code unique dans la jarre de témoins HTTP du browser
-setcookie("teetim-chariot", $codeChariot, time() + 365 * 24 * 3600);
+$idPanier = validerPanierSession($cnx);
 // Inclure la librairie d'i18n.
 include('lib/i18n.lib.php');
 $languesDispo = obtenirLanguesDisponibles();
